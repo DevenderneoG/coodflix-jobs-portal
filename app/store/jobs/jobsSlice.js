@@ -31,26 +31,24 @@ export const addJobs = createAsyncThunk(
   }
 );
 
-// export const removeLeads = createAsyncThunk(
-//   "lead/removeLeads",
-//   async ({ id }, { rejectWithValue }) => {
-//     try {
-//       const response = await axios.delete(
-//         `https://codeflix-crm-backend.vercel.app/leads/${id}`
-//       );
-//       return id;
-//     } catch (err) {
-//       return rejectWithValue(err.response?.data?.message || err.message);
-//     }
-//   }
-// );
+export const removeJobs = createAsyncThunk(
+  "jobs/removeJobs",
+  async ({ id }, { rejectWithValue }) => {
+    try {
+      const response = await axios.delete(
+        `https://coodflix-jobs.vercel.app/jobs/${id}`
+      );
+      return id;
+    } catch (err) {
+      return rejectWithValue(err.response?.data?.message || err.message);
+    }
+  }
+);
 
 export const jobsSlice = createSlice({
   name: "job",
   initialState: {
     jobs: [],
-    // leads: [],
-    // statusLeads: [],
     selectedJob: null,
     status: "idle",
     error: null,
@@ -91,9 +89,9 @@ export const jobsSlice = createSlice({
         state.status = "failed";
         state.error = action.payload || action.error.message;
       })
-    //   .addCase(removeLeads.fulfilled, (state, action) => {
-    //   state.leads = state.leads.filter((lead) => lead._id !== action.payload);
-    // });
+      .addCase(removeJobs.fulfilled, (state, action) => {
+      state.jobs = state.jobs.filter((job) => job._id !== action.payload);
+    });
   },
 });
 
